@@ -3,10 +3,12 @@ include(CMakeFindDependencyMacro)
 # ASI: the winx cross build (Windows target from a Linux host) links only the
 # ASV postgres port's libpq package and fails if it is missing; libpq::libpq
 # carries pgcommon/pgport, the ports OpenSSL and the Windows system libraries.
+# The osx cross build (Darwin target) does the same: FindPostgreSQL and
+# pkg-config would otherwise answer with the Linux host's libpq.
 # Native Windows MSVC (EDB libpq) and Linux (system libpq) use FindPostgreSQL.
-if(WIN32 AND CMAKE_CROSSCOMPILING)
+if((WIN32 OR APPLE) AND CMAKE_CROSSCOMPILING)
     if(NOT ASV_PLAT_PORTS)
-        message(FATAL_ERROR "libpqxx winx build: ASV_PLAT_PORTS is not set")
+        message(FATAL_ERROR "libpqxx cross build: ASV_PLAT_PORTS is not set")
     endif()
     find_package(libpq CONFIG REQUIRED
         PATHS "${ASV_PLAT_PORTS}/postgres" NO_DEFAULT_PATH)
