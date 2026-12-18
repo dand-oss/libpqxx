@@ -90,7 +90,11 @@ macro(LIBRARY_TARGET_SETUP tgt)
         endif()
         target_link_libraries(${tgt} PUBLIC wsock32 ws2_32)
     else()
-        target_link_libraries(${tgt} PRIVATE libpq::libpq)
+        if(libpq_FOUND)
+            target_link_libraries(${tgt} PRIVATE libpq::libpq)
+        else()
+            target_link_libraries(${tgt} PRIVATE PostgreSQL::PostgreSQL)
+        endif()
     endif()
     install(TARGETS ${tgt} EXPORT libpqxx-targets
         RUNTIME DESTINATION ${CMAKE_INSTALL_BINDIR}
