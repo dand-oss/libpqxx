@@ -17,8 +17,9 @@ if(NOT PostgreSQL_FOUND)
 endif()
 
 # ASI: on Windows pqxx.dll has EDB's static libpq inside it (linked PRIVATE),
-# so consumers need no libpq at all
-if(NOT WIN32)
+# so consumers need no libpq at all. The osx cross build is the same: the
+# pqxx dylib holds the ports' static libpq.
+if(NOT WIN32 AND NOT (APPLE AND CMAKE_CROSSCOMPILING))
     find_dependency(PostgreSQL)
 endif()
 include("${CMAKE_CURRENT_LIST_DIR}/libpqxx-targets.cmake")
