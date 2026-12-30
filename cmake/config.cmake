@@ -5,8 +5,8 @@ include(CMakeFindDependencyMacro)
 # carries pgcommon/pgport, the ports OpenSSL and the Windows system libraries.
 # The osx cross build (Darwin target) does the same: FindPostgreSQL and
 # pkg-config would otherwise answer with the Linux host's libpq.
-# Native Windows MSVC (EDB libpq) and Linux (system libpq) use FindPostgreSQL.
-if((WIN32 OR APPLE) AND CMAKE_CROSSCOMPILING)
+# Native macOS also uses the ASV port; Windows MSVC and Linux use FindPostgreSQL.
+if(APPLE OR (WIN32 AND CMAKE_CROSSCOMPILING))
     if(NOT ASV_PLAT_PORTS)
         message(FATAL_ERROR "libpqxx cross build: ASV_PLAT_PORTS is not set")
     endif()
